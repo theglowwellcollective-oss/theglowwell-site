@@ -256,7 +256,7 @@ a.offer-yes{text-decoration:none;text-align:center}
 .offer-no{display:block;width:100%;background:none;border:0;color:var(--ink-soft);font-size:14px;padding:14px 0 2px;cursor:pointer;text-decoration:underline}
 .offer-x{position:absolute;top:6px;right:8px;width:44px;height:44px;background:none;border:0;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer}
 @media(min-width:900px){.offer{align-items:center}.offer-card{border-radius:18px}}
-/* Black-Friday FLASH bar: sits at the bottom, never covers or locks the page */
+/* Cyber-Monday FLASH bar: sits at the bottom, never covers or locks the page */
 .flash{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto;background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--sage);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
 .flash[hidden],.flash-chip[hidden]{display:none}
 .flash-x{position:absolute;top:4px;right:6px;width:34px;height:34px;background:none;border:0;font-size:22px;line-height:1;color:var(--ink-soft);cursor:pointer}
@@ -621,7 +621,7 @@ a.offer-yes{text-decoration:none;text-align:center}
   </div>
 </div>
 
-<!-- ═══ BLACK-FRIDAY FLASH — slide-up bar (non-blocking) + persistent chip ═══ -->
+<!-- ═══ CYBER-MONDAY FLASH — slide-up bar (non-blocking) + persistent chip ═══ -->
 <div class="flash" id="flash" hidden aria-live="polite">
   <button class="flash-x" type="button" aria-label="Close" data-flash-close>&times;</button>
   <div class="flash-body">
@@ -666,13 +666,13 @@ const FIRST = { on: true, code: 'FIRST20', pct: 20, afterMs: 10000, afterScroll:
 /* SALE: a percentage sale, live while on:true (no dates). Every price shows PRODUCT.price
    struck through -> the sale price. The code must exist in Shopify at the same percent.
    While a sale runs, the first-bottle popup stays hidden and the FLASH offer below takes over. */
-const SALE  = { on: true, name: 'Black Friday', code: 'BLACKFRIDAY', pct: 20, label: 'Black Friday Sale · 20% off' };
+const SALE  = { on: true, name: 'Cyber Monday', code: 'CYBERMONDAY', pct: 20, label: 'Cyber Monday Sale · 20% off' };
 
 /* FLASH: shown ONLY while SALE runs. An extra step down to FLASH.unit, offered late
    (afterMs or afterScroll), as a slide-up bar that never blocks scrolling and collapses
    to a chip if dismissed, so the deal is never lost. The code must exist in Shopify and
    land checkout at FLASH.unit per bottle. on:false hides it. */
-const FLASH = { on: true, code: 'BF39', unit: 39, afterMs: 25000, afterScroll: 75 };
+const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 75 };
 
 /* ═══ PAGE ═══ */
 (()=>{
@@ -862,7 +862,7 @@ const FLASH = { on: true, code: 'BF39', unit: 39, afterMs: 25000, afterScroll: 7
     addEventListener('keydown',e=>{if(e.key==='Escape')closeOffer()});
   }
 
-  // ── Black-Friday FLASH: an extra step down, offered late, non-blocking, never lost ──
+  // ── Cyber-Monday FLASH: an extra step down, offered late, non-blocking, never lost ──
   const flashEl=document.getElementById('flash'),flashChip=document.getElementById('flashChip');
   S.flash=FLASH.on&&saleLive()&&!!ss.get('tgw_flash_claimed');
   const flashOk=()=>FLASH.on&&saleLive()&&flashEl&&!S.flash&&!pre()&&offerGeo;
@@ -928,7 +928,7 @@ const FLASH = { on: true, code: 'BF39', unit: 39, afterMs: 25000, afterScroll: 7
   const markMode=()=>{try{clarity('set','stock_mode',pre()?'preorder':'in_stock')}catch(_){}};setTimeout(markMode,2500);
   try{fbq('track','ViewContent',{value:unit(),currency:'USD',content_ids:[PRODUCT.variant],content_type:'product'})}catch(_){}
   try{gtag('event','view_item',{currency:'USD',value:unit(),items:[{item_id:PRODUCT.variant,item_name:'Copper Peptide Serum',price:unit(),quantity:1}]})}catch(_){}
-  try{if(saleLive()){const ab=document.getElementById('annbar');if(ab)ab.textContent='BLACK FRIDAY SALE \u203C\uFE0F | 20% OFF + FREE GIFTS'}}catch(_){}
+  try{if(saleLive()){const ab=document.getElementById('annbar');if(ab)ab.textContent='CYBER MONDAY SALE \u203C\uFE0F | 20% OFF + FREE GIFTS'}}catch(_){}
   render();
 })();
 </script>
