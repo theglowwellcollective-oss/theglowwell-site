@@ -666,7 +666,7 @@ const FIRST = { on: true, code: 'FIRST20', pct: 20, afterMs: 10000, afterScroll:
 /* SALE: a percentage sale, live while on:true (no dates). Every price shows PRODUCT.price
    struck through -> the sale price. The code must exist in Shopify at the same percent.
    While a sale runs, the first-bottle popup stays hidden and the FLASH offer below takes over. */
-const SALE  = { on: true, name: 'Cyber Monday', code: 'CYBERMONDAY', pct: 20, label: 'Cyber Monday Sale · 20% off' };
+const SALE  = { on: true, name: 'Holiday', code: 'CYBERMONDAY', pct: 20, label: 'Holiday Sale · 20% off' };
 
 /* FLASH: shown ONLY while SALE runs. An extra step down to FLASH.unit, offered late
    (afterMs or afterScroll), as a slide-up bar that never blocks scrolling and collapses
@@ -928,7 +928,7 @@ const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 7
   const markMode=()=>{try{clarity('set','stock_mode',pre()?'preorder':'in_stock')}catch(_){}};setTimeout(markMode,2500);
   try{fbq('track','ViewContent',{value:unit(),currency:'USD',content_ids:[PRODUCT.variant],content_type:'product'})}catch(_){}
   try{gtag('event','view_item',{currency:'USD',value:unit(),items:[{item_id:PRODUCT.variant,item_name:'Copper Peptide Serum',price:unit(),quantity:1}]})}catch(_){}
-  try{if(saleLive()){const ab=document.getElementById('annbar');if(ab)ab.textContent='CYBER MONDAY SALE \u203C\uFE0F | 20% OFF + FREE GIFTS'}}catch(_){}
+  try{if(saleLive()){const ab=document.getElementById('annbar');if(ab)ab.textContent='HOLIDAY SALE \u203C\uFE0F | 20% OFF + FREE GIFTS'}}catch(_){}
   render();
 })();
 </script>
