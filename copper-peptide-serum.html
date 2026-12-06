@@ -362,10 +362,11 @@ a.offer-yes{text-decoration:none;text-align:center}
 .hero-stars{margin-top:8px}
 </style>
 <!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2746700095784382');fbq('track','PageView');</script>
+<script>(function(){var I=false;try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('tgw_internal','1');if(q==='0')localStorage.removeItem('tgw_internal');I=localStorage.getItem('tgw_internal')==='1'}catch(_){}window.TGW_INTERNAL=I;if(I){window.fbq=function(){};return}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2746700095784382');fbq('track','PageView');})();</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0CP35KCPJ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G0CP35KCPJ');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G0CP35KCPJ',window.TGW_INTERNAL?{traffic_type:'internal'}:{});</script>
 <!-- Microsoft Clarity -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","vzqj6mrwig");</script>
 </head>
@@ -783,6 +784,15 @@ const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 7
     else{const f=q.get('from');o.utm_source='theglowwell';o.utm_medium=f?'site_'+f:'product_page'}
     return o;
   }
+  // paid / scan / organic, so Meta events can be split by source in Events Manager
+  function traffic(){try{
+    const a=attr(),m=(a.utm_medium||'').toLowerCase(),src=((a.utm_source||'')+' '+(a.utm_campaign||'')).toLowerCase();
+    if(['paid_social','paid','cpc','paidsocial'].indexOf(m)>-1)return 'paid';
+    let r='';try{r=new URL(document.referrer).hostname}catch(_){}
+    const f=(new URLSearchParams(location.search).get('from')||'').toLowerCase();
+    if(r==='scan.theglowwell.com'||/scan/.test(src)||/scan/.test(m)||/scan/.test(f))return 'scan';
+    return 'organic';
+  }catch(_){return 'unknown'}}
 
   const tpl=(id,withTitle)=>`
     ${withTitle?`<h3 class="bx-title">Copper Peptide Serum</h3>
@@ -901,7 +911,10 @@ const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 7
       // loads, then AddPaymentInfo + Purchase. So the page reports only the click, as BuyClick:
       // BuyClick minus Shopify's AddToCart = people who clicked but never reached checkout.
       const mode=pre()?'preorder':(flashOn()?'flash':(saleLive()?'sale':(launchLive()?'launch':(S.first?'first':'full'))));
-      try{fbq('trackCustom','BuyClick',{value:v,currency:'USD',content_ids:[PRODUCT.variant],num_items:S.qty,mode:mode})}catch(_){}
+      // Meta BuyClick: once per visit (it is an optimization event), tagged with traffic source
+      let bcSent=false;try{bcSent=sessionStorage.getItem('tgw_bc')==='1'}catch(_){}
+      if(!bcSent){try{sessionStorage.setItem('tgw_bc','1')}catch(_){}
+        const a=attr();try{fbq('trackCustom','BuyClick',{value:v,currency:'USD',content_ids:[PRODUCT.variant],content_type:'product',num_items:S.qty,mode:mode,traffic:traffic(),utm_campaign:a.utm_campaign||'',utm_content:a.utm_content||''})}catch(_){}}
       try{gtag('event','buy_click',{value:v,currency:'USD',quantity:S.qty,placement:c.dataset.checkout,mode:mode})}catch(_){}
       try{clarity('event','buy_click');clarity('set','buy_qty',String(S.qty))}catch(_){}
     }
@@ -923,10 +936,21 @@ const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 7
 
   // FAQ opens, scroll depth, stock mode (GA4 + Clarity filters)
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){const t=(d.querySelector('summary')||{}).textContent||'';try{gtag('event','faq_open',{question:t.slice(0,90)})}catch(_){}try{clarity('event','faq_open')}catch(_){}}}));
+  // EngagedView: visible on screen 20s+ AND scrolled past 50%. Fires once per visit. Meta + GA4 + Clarity.
+  (function(){let sent=false,secs=0,maxp=0;try{sent=sessionStorage.getItem('tgw_ev')==='1'}catch(_){}
+    if(sent)return;
+    const fire=()=>{if(sent||secs<20||maxp<50)return;sent=true;clearInterval(tk);try{sessionStorage.setItem('tgw_ev','1')}catch(_){}
+      const t=traffic(),a=attr();
+      try{fbq('trackCustom','EngagedView',{content_ids:[PRODUCT.variant],content_type:'product',traffic:t,utm_campaign:a.utm_campaign||'',utm_content:a.utm_content||''})}catch(_){}
+      try{gtag('event','engaged_view',{traffic:t})}catch(_){}
+      try{clarity('event','engaged_view')}catch(_){}};
+    addEventListener('scroll',()=>{const h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight*100;if(p>maxp)maxp=p;fire()},{passive:true});
+    const tk=setInterval(()=>{if(document.visibilityState==='visible'){secs++;fire()}if(secs>600)clearInterval(tk)},1000);
+  })();
   (function(){const hit={};addEventListener('scroll',()=>{const h=document.documentElement,p=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);[25,50,75,90].forEach(m=>{if(p>=m&&!hit[m]){hit[m]=1;try{gtag('event','scroll_depth',{percent:m})}catch(_){}}})},{passive:true})})();
   try{const a=attr();clarity('set','source',a.utm_source||'direct');clarity('set','campaign',a.utm_campaign||'none')}catch(_){}
   const markMode=()=>{try{clarity('set','stock_mode',pre()?'preorder':'in_stock')}catch(_){}};setTimeout(markMode,2500);
-  try{fbq('track','ViewContent',{value:unit(),currency:'USD',content_ids:[PRODUCT.variant],content_type:'product'})}catch(_){}
+  try{fbq('track','ViewContent',{value:unit(),currency:'USD',content_ids:[PRODUCT.variant],content_type:'product',traffic:traffic()})}catch(_){}
   try{gtag('event','view_item',{currency:'USD',value:unit(),items:[{item_id:PRODUCT.variant,item_name:'Copper Peptide Serum',price:unit(),quantity:1}]})}catch(_){}
   try{if(saleLive()){const ab=document.getElementById('annbar');if(ab)ab.textContent='HOLIDAY SALE \u203C\uFE0F | 20% OFF + FREE GIFTS'}}catch(_){}
   render();
