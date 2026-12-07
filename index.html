@@ -374,14 +374,17 @@ const GW_CONFIG = {
  {"@type":"Question","name":"Do I need an app or account?","acceptedAnswer":{"@type":"Answer","text":"No. Just your phone and a selfie."}}
 ]}
 </script>
+<!-- Meta and Clarity load 1.5 s after the page has loaded, so their ~300 KB never competes with the first screen on a phone.
+     Calls made before that are queued and sent when they load. Google Analytics is NOT delayed, so visitor counts stay comparable. -->
+<script>window.GW_AFTER_LOAD=function(fn,ms){function run(){setTimeout(fn,ms||0)}if(document.readyState==='complete')run();else window.addEventListener('load',run)};</script>
 <!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '816642944645321');fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=816642944645321&ev=PageView&noscript=1"/></noscript>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;GW_AFTER_LOAD(function(){s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)},1500)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '816642944645321');fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=816642944645321&ev=PageView&noscript=1"/></noscript>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        GW_AFTER_LOAD(function(){y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1500);
     })(window, document, "clarity", "script", "vzqj6mrwig");
 </script>
 <!-- Google tag (gtag.js) -->
@@ -420,7 +423,11 @@ const GW_CONFIG = {
 
     <div class="stage" id="stage">
       <span class="overline stage-overline">Science-backed skin insights</span>
-      <video class="hero-vid custom" id="heroVid" style="--vpos-d:50% 32%;--vpos-m:66% 28%" autoplay muted loop playsinline preload="auto" poster="/assets/hero-landing.jpg"><source src="/assets/hero-landing.mp4" type="video/mp4"></video>
+      <video class="hero-vid custom" id="heroVid" style="--vpos-d:50% 32%;--vpos-m:66% 28%" muted loop playsinline preload="none"></video>
+      <script>/* Hero media sized to the screen: a portrait box (phones) gets a 714x892 crop of the frame it shows anyway (54 KB picture, 232 KB video) instead of the 1800 px picture and 879 KB video. The video only starts after the page has loaded, so it never competes with the first screen and the scan buttons. */
+      (function(){var v=document.getElementById("heroVid");if(!v)return;var r=v.getBoundingClientRect();var phone=r.width>0&&r.width/r.height<0.9;
+      window.GW_HERO={poster:phone?"/assets/hero-landing-m.jpg":"/assets/hero-landing.jpg",video:phone?"/assets/hero-landing-m.mp4":"/assets/hero-landing.mp4"};
+      if(phone){v.style.setProperty("--vpos-m","50% 28%");v.style.setProperty("--vpos-d","50% 28%");}v.poster=window.GW_HERO.poster;})();</script>
       <button class="playbtn" id="playbtn" aria-label="Play">▶</button>
       <div class="stage-scrim"></div><div class="stage-scrim-left"></div>
       <div class="glow-card">
@@ -608,8 +615,8 @@ const GW_CONFIG = {
 <script>
 (function(){
   const vid=document.getElementById('heroVid'), pbtn=document.getElementById('playbtn'), stage=document.getElementById('stage');
-  function tryPlay(){const p=vid.play&&vid.play();if(p&&p.catch)p.then(()=>pbtn.classList.remove('show')).catch(()=>pbtn.classList.add('show'));}
-  tryPlay();window.addEventListener('load',tryPlay);
+  function tryPlay(){if(!vid.getAttribute('src'))return;/* the file is set after page load (GW_HERO) */const p=vid.play&&vid.play();if(p&&p.catch)p.then(()=>pbtn.classList.remove('show')).catch(()=>pbtn.classList.add('show'));}
+  window.GW_HERO_PLAY=tryPlay;tryPlay();window.addEventListener('load',tryPlay);
   document.addEventListener('click',()=>{if(vid.paused)tryPlay();},{once:true});document.addEventListener('touchstart',()=>{if(vid.paused)tryPlay();},{once:true,passive:true});
   pbtn.addEventListener('click',tryPlay);vid.addEventListener('playing',()=>pbtn.classList.remove('show'));
   // gentle parallax so the hero feels tied to scroll
@@ -678,21 +685,11 @@ const I18N={"de": {"T": {"Home": "Start", "Blog": "Blog", "Free Resources": "Gra
   });
   // Price anchor (gated — see config)
   if(GW_CONFIG.PRICE_ANCHOR_ENABLED){ var pa=document.getElementById('priceAnchor'); if(pa){ pa.textContent=GW_CONFIG.PRICE_ANCHOR; pa.style.display='inline'; } }
-  // Real hero media auto-swap (assets/hero-landing.mp4 + .jpg). CSS object-position crops the wide video.
+  // Hero video: starts once the page has loaded (file chosen for the screen size in the inline script after the video tag).
   (function(){
-    var M=GW_CONFIG.HERO_MEDIA; var v=document.getElementById('heroVid'); if(!M||!M.video||!v) return;
-    if(v.querySelector('source').getAttribute('src')===M.video) return; // already loading the file directly
-    var probe=document.createElement('video'); probe.muted=true; probe.preload='metadata';
-    probe.addEventListener('loadedmetadata',function(){
-      function swap(ok){ if(ok&&M.poster) v.poster=M.poster;
-        v.classList.add('custom');
-        v.style.setProperty('--vpos-d', M.objectPosition||'50% 30%');
-        v.style.setProperty('--vpos-m', M.objectPositionMobile||M.objectPosition||'50% 30%');
-        var s=v.querySelector('source'); s.src=M.video; v.load(); if(v.play) v.play().catch(function(){}); }
-      if(M.poster){ var im=new Image(); im.onload=function(){swap(true);}; im.onerror=function(){swap(false);}; im.src=M.poster; }
-      else swap(false);
-    });
-    probe.src=M.video;
+    var v=document.getElementById('heroVid'); var H=window.GW_HERO; if(!v||!H||!H.video) return;
+    function start(){ v.src=H.video; if(window.GW_HERO_PLAY) window.GW_HERO_PLAY(); else if(v.play) v.play().catch(function(){}); }
+    if(document.readyState==='complete') setTimeout(start,200); else window.addEventListener('load',function(){ setTimeout(start,200); });
   })();
   // Guidebook image auto-swap (first candidate that loads wins)
   (function(){
