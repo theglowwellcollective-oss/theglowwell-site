@@ -830,7 +830,7 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
     all('[data-applied-pill]',e=>{e.hidden=!first&&!flash;e.textContent=(first||flash)?('✓ '+(flash?'Extra $5 off applied':(FIRST.pct+'% OFF coupon applied'))):''});
     all('[data-stock]',e=>{const show=Number.isInteger(S.left);e.hidden=!show;e.textContent=!show?'':(P?('Sorry, this batch sold out. Pre-order now at '+PREORDER.pct+'% off, ships in '+PREORDER.ships+'.'):(S.left+(S.left===1?' bottle left':' bottles left')))});
     all('[data-checkout]',a=>{a.href=url();a.classList.toggle('soldout',out)});
-    all('[data-btn-label]',e=>e.textContent=(P?'Pre-order now · ':(sale&&!flash?'Claim '+SALE.pct+'% off · ':'Buy now · '))+t);
+    all('[data-btn-label]',e=>e.textContent=(P?'Pre-order now · ':(S.qty>1?'Get my '+S.qty+' bottles · ':'Get my serum · '))+t);
     all('[data-bar-price]',e=>e.textContent=t);
     all('[data-bar-qty]',e=>e.textContent=P?('Pre-order · ships in '+PREORDER.ships):(S.qty+(S.qty>1?' bottles':' bottle')+(first?(' · '+FIRST.pct+'% off applied'):' · Free US shipping')));
   }
