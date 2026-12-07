@@ -667,13 +667,13 @@ const FIRST = { on: true, code: 'FIRST20', pct: 20, afterMs: 10000, afterScroll:
 /* SALE: a percentage sale, live while on:true (no dates). Every price shows PRODUCT.price
    struck through -> the sale price. The code must exist in Shopify at the same percent.
    While a sale runs, the first-bottle popup stays hidden and the FLASH offer below takes over. */
-const SALE  = { on: true, name: 'Holiday', code: 'CYBERMONDAY', pct: 20, label: 'Holiday Sale · 20% off' };
+const SALE  = { on: true, name: 'Holiday', code: 'HOLIDAY20', pct: 20, label: 'Holiday Sale · 20% off' };
 
 /* FLASH: shown ONLY while SALE runs. An extra step down to FLASH.unit, offered late
    (afterMs or afterScroll), as a slide-up bar that never blocks scrolling and collapses
    to a chip if dismissed, so the deal is never lost. The code must exist in Shopify and
    land checkout at FLASH.unit per bottle. on:false hides it. */
-const FLASH = { on: true, code: 'CM39', unit: 39, afterMs: 25000, afterScroll: 75 };
+const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScroll: 75 };
 
 /* ═══ PAGE ═══ */
 (()=>{
