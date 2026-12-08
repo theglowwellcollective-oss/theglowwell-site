@@ -360,6 +360,29 @@ a.offer-yes{text-decoration:none;text-align:center}
 .hq-dots{grid-row:2;margin-top:5px}
 .gal-col .hero-sub{margin-top:8px}
 .hero-stars{margin-top:8px}
+/* ═══ SLIDE-UP CART (review before Shopify checkout) ═══ */
+.cart{position:fixed;inset:0;z-index:1100;display:flex;align-items:flex-end;justify-content:center;background:rgba(37,35,32,.45)}
+.cart[hidden]{display:none}
+.cart-card{background:var(--cream);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:no-preference){.cart-card{animation:offerUp .28s ease}}
+@media(min-width:900px){.cart{align-items:center}.cart-card{border-radius:18px}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cart-head h3{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--charcoal);line-height:1.1}
+.cart-x{background:none;border:0;font-size:30px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:2px 8px}
+.cart-item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+.cart-item img{width:72px;height:90px;object-fit:cover;border-radius:8px;background:var(--sand);flex:none}
+.cart-item b{display:block;font-size:16px;color:var(--charcoal)}
+.cart-item small{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.cart-stars{color:#E3A008;font-size:15px;letter-spacing:.14em;margin-top:5px;line-height:1}
+.cart-card .price-row{margin-top:2px}
+.cart-tag{font-size:13px;font-weight:700;color:var(--zap);margin-top:3px}
+.cart-list{list-style:none;margin:12px 0 10px;font-size:14px;line-height:1.45;color:var(--charcoal)}
+.cart-list li{display:flex;gap:9px;padding:4px 0}
+.cart-list li i{font-style:normal;color:var(--sage-dark);font-weight:700;flex:none}
+.cart-tax{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px}
+.cart-secure{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:9px}
+.cart-keep{display:block;width:100%;background:none;border:0;color:var(--ink-soft);font-size:14px;text-decoration:underline;padding:12px 0 2px;cursor:pointer;font-family:inherit}
+html.cart-open,html.cart-open body{overflow:hidden}
 </style>
 <!-- Meta Pixel -->
 <script>(function(){var I=false;try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('tgw_internal','1');if(q==='0')localStorage.removeItem('tgw_internal');I=localStorage.getItem('tgw_internal')==='1'}catch(_){}window.TGW_INTERNAL=I;if(I){window.fbq=function(){};return}
@@ -602,6 +625,33 @@ a.offer-yes{text-decoration:none;text-align:center}
   </div>
 </div>
 
+<!-- ═══ SLIDE-UP CART — opens from every buy button; Checkout goes to Shopify ═══ -->
+<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="cart-card">
+    <div class="cart-head"><h3 id="cartTitle">Your cart</h3><button class="cart-x" type="button" aria-label="Close cart" data-cart-close>&times;</button></div>
+    <div class="cart-item">
+      <img src="serum-media/cart-bottle.jpg" alt="The Glow Well Copper Peptide Serum bottle" width="72" height="90">
+      <div><b>Copper Peptide Serum</b><small>30 ml · 0.2% GHK-Cu</small><p class="cart-stars" aria-label="Five-star reviews">★★★★★</p></div>
+    </div>
+    <p class="qty-label">Quantity</p>
+    <div class="qty" role="group" aria-label="Quantity">
+      <button type="button" data-qty="1" aria-pressed="true">1 bottle</button>
+      <button type="button" data-qty="2" aria-pressed="false">2 bottles</button>
+    </div>
+    <div class="price-row"><b data-total>$55</b><s data-was hidden></s><span data-for>for 1 bottle</span></div>
+    <p class="cart-tag" data-sale-tag hidden></p>
+    <ul class="cart-list">
+      <li><i aria-hidden="true">✓</i><span><b>2 free gifts:</b> your personal Full Skin Report + the 96-page Playbook, sent by email after you order</span></li>
+      <li><i aria-hidden="true">✓</i><span>Free US shipping · ships from Virginia in 1–2 business days</span></li>
+      <li><i aria-hidden="true">✓</i><span>30-day returns, even if opened</span></li>
+    </ul>
+    <p class="cart-tax">Sales tax, if any, is added at checkout.</p>
+    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-cart-go>Checkout · $55</a>
+    <p class="cart-secure">🔒 Secure checkout by Shopify · Apple Pay, PayPal, cards</p>
+    <button class="cart-keep" type="button" data-cart-close>Keep browsing</button>
+  </div>
+</div>
+
 <!-- ═══ FIRST-BOTTLE OFFER — one popup per visit; text is filled from FIRST in the config ═══ -->
 <div class="offer" id="offer" hidden role="dialog" aria-modal="true" aria-labelledby="offerTitle">
   <div class="offer-card">
@@ -830,7 +880,8 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
     all('[data-applied-pill]',e=>{e.hidden=!first&&!flash;e.textContent=(first||flash)?('✓ '+(flash?'Extra $5 off applied':(FIRST.pct+'% OFF coupon applied'))):''});
     all('[data-stock]',e=>{const show=Number.isInteger(S.left);e.hidden=!show;e.textContent=!show?'':(P?('Sorry, this batch sold out. Pre-order now at '+PREORDER.pct+'% off, ships in '+PREORDER.ships+'.'):(S.left+(S.left===1?' bottle left':' bottles left')))});
     all('[data-checkout]',a=>{a.href=url();a.classList.toggle('soldout',out)});
-    all('[data-btn-label]',e=>e.textContent=(P?'Pre-order now · ':(S.qty>1?'Get my '+S.qty+' bottles · ':'Get my serum · '))+t);
+    all('[data-btn-label]',e=>e.textContent=(P?'Pre-order now · ':'Add to cart · ')+t);
+    all('[data-cart-go]',a=>{a.href=url();a.textContent='Checkout · '+t});
     all('[data-bar-price]',e=>e.textContent=t);
     all('[data-bar-qty]',e=>e.textContent=P?('Pre-order · ships in '+PREORDER.ships):(S.qty+(S.qty>1?' bottles':' bottle')+(first?(' · '+FIRST.pct+'% off applied'):' · Free US shipping')));
   }
@@ -918,8 +969,44 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
       try{gtag('event','buy_click',{value:v,currency:'USD',quantity:S.qty,placement:c.dataset.checkout,mode:mode})}catch(_){}
       try{clarity('event','buy_click');clarity('set','buy_qty',String(S.qty))}catch(_){}
     }
+    if(soldOut()){window.location.href=dest;return}
+    openCart();
+  });
+
+  // ── slide-up cart: review the order on our page, then Checkout goes to Shopify ──
+  const cartEl=document.getElementById('cart');
+  const cartEv=n=>{try{gtag('event',n,{quantity:S.qty})}catch(_){}try{clarity('event',n)}catch(_){}};
+  try{if(history.state&&history.state.tgwCart)history.replaceState(null,'')}catch(_){}
+  function openCart(){
+    if(!cartEl)return;
+    if(offerEl&&!offerEl.hidden)offerEl.hidden=true;
+    render();cartEl.hidden=false;document.documentElement.classList.add('cart-open');
+    try{history.pushState({tgwCart:1},'')}catch(_){}
+    try{cartEl.querySelector('[data-cart-go]').focus({preventScroll:true})}catch(_){}
+    cartEv('cart_open');
+  }
+  function closeCart(fromPop){
+    if(!cartEl||cartEl.hidden)return;
+    cartEl.hidden=true;document.documentElement.classList.remove('cart-open');
+    if(!fromPop){try{if(history.state&&history.state.tgwCart)history.back()}catch(_){}}
+    cartEv('cart_close');
+  }
+  addEventListener('popstate',()=>closeCart(true));
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+  document.addEventListener('click',e=>{
+    if(!cartEl||cartEl.hidden)return;
+    if(e.target.closest('[data-cart-close]')||e.target===cartEl){e.preventDefault();closeCart();return}
+    const g=e.target.closest('[data-cart-go]');if(!g)return;
+    e.preventDefault();
+    const v=total(),a=attr();
+    // CheckoutClick: confirmed in the cart. Tracked in Meta, not optimized (yet). Once per visit.
+    let ccSent=false;try{ccSent=sessionStorage.getItem('tgw_cc')==='1'}catch(_){}
+    if(!ccSent){try{sessionStorage.setItem('tgw_cc','1')}catch(_){}
+      try{fbq('trackCustom','CheckoutClick',{value:v,currency:'USD',content_ids:[PRODUCT.variant],content_type:'product',num_items:S.qty,traffic:traffic(),utm_campaign:a.utm_campaign||'',utm_content:a.utm_content||''})}catch(_){}}
+    try{gtag('event','checkout_click',{value:v,currency:'USD',quantity:S.qty})}catch(_){}
+    try{clarity('event','checkout_click')}catch(_){}
     // same tab always — Instagram/TikTok in-app browsers break new tabs
-    window.location.href=dest;
+    window.location.href=url();
   });
 
   // live stock (client-side Storefront API; silent on any failure)
