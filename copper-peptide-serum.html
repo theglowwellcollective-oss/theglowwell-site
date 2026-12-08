@@ -384,6 +384,12 @@ a.offer-yes{text-decoration:none;text-align:center}
 .cart-keep{display:block;width:100%;background:none;border:0;color:var(--ink-soft);font-size:14px;text-decoration:underline;padding:12px 0 2px;cursor:pointer;font-family:inherit}
 html.cart-open,html.cart-open body{overflow:hidden}
 .cart-item>div{flex:1;min-width:0}
+.cart-gift{display:flex;gap:12px;align-items:center;background:#fff;border:1px dashed var(--sage);border-radius:12px;padding:8px 10px;margin:-4px 0 12px}
+.cart-gift img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.cart-gift span{flex:1;font-size:13px;line-height:1.35;color:var(--charcoal)}
+.cart-gift em{font-style:normal;text-align:right;font-size:13px;white-space:nowrap}
+.cart-gift em s{display:block;color:var(--ink-soft);text-decoration-color:var(--terra)}
+.cart-gift em b{color:var(--sage-dark,#4E6B49);font-size:14px}
 .cart-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px;background:var(--cream)}
 .cart-qty button{width:34px;height:32px;border:0;background:none;font-size:18px;color:var(--charcoal);cursor:pointer;font-family:inherit}
 .cart-qty button:disabled{opacity:.3;cursor:default}
@@ -474,7 +480,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
 <section class="proofstrip" data-sec="proof">
   <div class="wrap">
     <div class="ps-grid reveal">
-      <div class="ps"><b>0.2% confirmed in writing</b><span>Our manufacturer confirmed the exact GHK-Cu weight.</span></div>
+      <div class="ps"><b>0.2% confirmed in writing</b><span>Our lab verified the exact GHK-Cu weight.</span></div>
       <div class="ps"><b>ISO 22716 facility</b><span>Made in Australia under audited cosmetic standards.</span></div>
       <div class="ps"><b>8,000+ Glow Scans</b><span>From the makers of the free AI skin scan.</span></div>
       <div class="ps"><b>Ships from Virginia</b><span>Free tracked US shipping. 30-day returns.</span></div>
@@ -504,7 +510,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <p class="eyebrow">Know what's in your serum</p>
       <div class="big">0.2%</div>
       <h2>Copper Tripeptide-1, by weight.</h2>
-      <p style="margin-top:12px">In the finished formula, confirmed in writing by our manufacturer. That pale blue is the copper peptide itself. No dyes.</p>
+      <p style="margin-top:12px">In the finished formula, confirmed in writing by our lab. That pale blue is the copper peptide itself. No dyes.</p>
       <dl class="spec">
         <div><dt>Lead ingredient</dt><dd>Copper Tripeptide-1</dd></div>
         <div><dt>Concentration</dt><dd>0.2% by weight</dd></div>
@@ -545,7 +551,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <div class="cmp-row"><p class="cmp-k">Cost per month</p><p class="us"><b>About $15 to $22.</b> A bottle lasts 2 to 3 months.</p><p class="them">Comparable retinol and peptide serums: $40 to $60 a month.</p></div>
       <div class="cmp-row"><p class="cmp-k">Comes with</p><p class="us"><b>Full Skin Report + 96-page Playbook.</b></p><p class="them">Elsewhere: the bottle.</p></div>
     </div>
-    <div class="cmp-cta reveal"><a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-checkout="compare" data-btn-label>Buy now · $55</a></div>
+    <div class="cmp-cta reveal"><a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1,48200657633369:1" data-checkout="compare" data-btn-label>Buy now · $55</a></div>
   </div>
 </section>
 
@@ -590,7 +596,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <details><summary>Does it contain fragrance?</summary><p>Yes. It has a light honeysuckle scent. It contains no retinol and no dyes.</p></details>
       <details><summary>Is it OK for sensitive skin?</summary><p>Copper peptides and fragrance can bother very reactive skin. Patch test on your inner arm first, start once a day, then build to twice.</p></details>
       <details><summary>Can I use it with vitamin C, retinol or acids?</summary><p>Use strong acids and retinol at a different time of day. If in doubt, keep it simple: cleanser, serum, moisturizer, SPF.</p></details>
-      <details><summary>What does 0.2% mean?</summary><p>Copper Tripeptide-1 makes up 0.2% of the finished formula by weight. Our manufacturer has confirmed this concentration in writing.</p></details>
+      <details><summary>What does 0.2% mean?</summary><p>Copper Tripeptide-1 makes up 0.2% of the finished formula by weight. Our lab has confirmed this concentration in writing.</p></details>
       <details><summary>How long does one bottle last?</summary><p>About 2 to 3 months at 2 to 3 drops morning and night. How much you dispense makes the difference.</p></details>
       <details><summary>Shipping and returns</summary><p>Free tracked shipping to all 50 US states. Orders ship within 1 to 2 business days; most arrive 2 to 5 business days later. 30-day returns, opened or not; email <a href="mailto:hello@theglowwell.com">hello@theglowwell.com</a> first, return shipping is paid by you. Damaged on arrival? Send a photo within 7 days and we'll replace it.</p></details>
       <details id="ingredients"><summary>What's in it? (full ingredient list)</summary><p>Aqua, Niacinamide, Glycerin, Panthenol, Copper Tripeptide-1, Phenoxyethanol, Ethylhexylglycerin, Sodium Hyaluronate, Hydroxyethylcellulose, Allantoin, Tocopherol, Parfum, Ubiquinone (CoEnzyme Q10), Benzyl Benzoate.</p></details>
@@ -629,7 +635,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
 <div class="bar" id="bar">
   <div class="bar-in">
     <div class="bar-info"><b data-bar-price>$55</b><small data-bar-qty>1 bottle · Free US shipping</small></div>
-    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-checkout="bar" data-btn-label>Buy now · $55</a>
+    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1,48200657633369:1" data-checkout="bar" data-btn-label>Buy now · $55</a>
   </div>
 </div>
 
@@ -642,16 +648,21 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <div><b>Copper Peptide Serum</b><small>30 ml · 0.2% GHK-Cu</small><p class="cart-stars" aria-label="Rated 5.0 out of 5">★★★★★ <span style="color:var(--charcoal);font-size:13px;letter-spacing:0;font-weight:600">5.0</span></p>
         <div class="cart-qty" role="group" aria-label="Quantity"><button type="button" data-step="-1" aria-label="One fewer bottle">−</button><span data-qty-n aria-live="polite">1</span><button type="button" data-step="1" aria-label="One more bottle">+</button></div></div>
     </div>
+    <div class="cart-gift">
+      <img src="serum-media/g-gifts.jpg" alt="" width="48" height="48" loading="lazy">
+      <span><b>Free gift:</b> Full Skin Report + 96-page Playbook</span>
+      <em><s>$22.98</s><b>FREE</b></em>
+    </div>
     <div class="cart-sub"><span>Subtotal</span><span><s data-was hidden></s><b data-total>$55</b></span></div>
     <p class="cart-tag" data-sale-tag hidden></p>
     <ul class="cart-list">
-      <li><i aria-hidden="true">✓</i><span><b>2 free gifts:</b> your personal Full Skin Report + the 96-page Playbook, sent by email after you order</span></li>
+      <li><i aria-hidden="true">✓</i><span>Free gifts arrive by email right after you order</span></li>
       <li><i aria-hidden="true">✓</i><span>Free US shipping · ships from Virginia in 1–2 business days</span></li>
       <li><i aria-hidden="true">✓</i><span>30-day returns, even if opened</span></li>
       <li><i aria-hidden="true">✓</i><span>One-time purchase · no subscription</span></li>
     </ul>
     <p class="cart-tax">Applicable tax calculated at checkout.</p>
-    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-cart-go>Continue to checkout</a>
+    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1,48200657633369:1" data-cart-go>Continue to checkout</a>
     <p class="cart-secure">🔒 Secure Shopify checkout · Shop Pay, Apple Pay, PayPal, cards</p>
     <button class="cart-keep" type="button" data-cart-close>Keep browsing</button>
   </div>
@@ -671,7 +682,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <p class="offer-check" aria-hidden="true">✓</p>
       <h3 id="offerDoneTitle"><b data-offer-done-pct>20% OFF</b>Coupon applied</h3>
       <p class="offer-sub" data-offer-done-sub>Your first bottle is $44 instead of $55. It's already added for checkout.</p>
-      <a class="offer-yes" href="https://shop.theglowwell.com/cart/47395476275289:1" data-checkout="offer" data-btn-label>Buy now · $44</a>
+      <a class="offer-yes" href="https://shop.theglowwell.com/cart/47395476275289:1,48200657633369:1" data-checkout="offer" data-btn-label>Buy now · $44</a>
       <button class="offer-no" type="button" data-offer-close>Keep looking</button>
     </div>
   </div>
@@ -705,6 +716,7 @@ const STOCK  = { token: 'c2110053968b53c7f1b7d26b1ebaf8e8' };
 const PRODUCT = {
   shop: 'https://shop.theglowwell.com',
   variant: '47395476275289',
+  gift: '48200657633369', // $0 'Free gift' line so Shopify checkout lists the gifts
   price: 55,
   waitlist: 'https://theglowwell.com/copper-peptide-waitlist',
   storefrontApi: 'https://shop.theglowwell.com/api/2025-10/graphql.json'
@@ -810,7 +822,7 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
   const soldOut=()=>false; // sold out now means pre-order mode
   const url=()=>{
     if(soldOut())return PRODUCT.waitlist;
-    let u=PRODUCT.shop+'/cart/'+PRODUCT.variant+':'+S.qty;
+    let u=PRODUCT.shop+'/cart/'+PRODUCT.variant+':'+S.qty+(PRODUCT.gift?','+PRODUCT.gift+':1':'');
     if(pre())u+='?discount='+encodeURIComponent(PREORDER.code);
     else if(flashOn())u+='?discount='+encodeURIComponent(FLASH.code);
     else if(saleLive())u+='?discount='+encodeURIComponent(SALE.code);
@@ -862,7 +874,7 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
     <p class="launch" data-launch hidden></p>
     <p class="gift"><span class="orn">✦</span><b>Includes 2 free gifts (~$50 value):</b> your personal Full Skin Report + the 96-page Playbook. Sent by email after you order.</p>
     <p class="stock" data-stock hidden></p>
-    <a class="buy" href="${PRODUCT.shop}/cart/${PRODUCT.variant}:1" data-checkout="${id}" data-btn-label>Buy now · $55</a>
+    <a class="buy" href="${PRODUCT.shop}/cart/${PRODUCT.variant}:1,${PRODUCT.gift}:1" data-checkout="${id}" data-btn-label>Buy now · $55</a>
     <p class="reassure">One-time purchase · Free US shipping · 30-day returns, even if opened</p>`;
   document.querySelectorAll('[data-box]').forEach(b=>b.innerHTML=tpl(b.dataset.box,b.dataset.box!=='top'));
 
