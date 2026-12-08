@@ -383,6 +383,14 @@ a.offer-yes{text-decoration:none;text-align:center}
 .cart-secure{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:9px}
 .cart-keep{display:block;width:100%;background:none;border:0;color:var(--ink-soft);font-size:14px;text-decoration:underline;padding:12px 0 2px;cursor:pointer;font-family:inherit}
 html.cart-open,html.cart-open body{overflow:hidden}
+.cart-item>div{flex:1;min-width:0}
+.cart-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px;background:var(--cream)}
+.cart-qty button{width:34px;height:32px;border:0;background:none;font-size:18px;color:var(--charcoal);cursor:pointer;font-family:inherit}
+.cart-qty button:disabled{opacity:.3;cursor:default}
+.cart-qty span{min-width:22px;text-align:center;font-weight:700;font-size:15px}
+.cart-sub{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--charcoal)}
+.cart-sub b{font-size:22px}
+.cart-sub s{color:var(--ink-soft);margin-right:6px;text-decoration-color:var(--terra)}
 </style>
 <!-- Meta Pixel -->
 <script>(function(){var I=false;try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('tgw_internal','1');if(q==='0')localStorage.removeItem('tgw_internal');I=localStorage.getItem('tgw_internal')==='1'}catch(_){}window.TGW_INTERNAL=I;if(I){window.fbq=function(){};return}
@@ -454,7 +462,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <p class="hero-sub">Helps your skin look smoother, firmer &amp; even.</p>
       <figure class="hero-quote" id="heroQuote"><div class="hq on"><blockquote>“After using it regularly, I really like how much smoother and firmer my skin looks. I’d buy it again.”</blockquote><figcaption><img src="serum-media/rv-maryam.jpg" alt="" width="34" height="34">Maryam K., 41</figcaption></div><div class="hq"><blockquote>“It feels clean, layers easily with the rest of my routine, and my skin has been looking noticeably smoother.”</blockquote><figcaption><img src="serum-media/rv-chloe.jpg" alt="" width="34" height="34">Chloe S., 34</figcaption></div><div class="hq"><blockquote>“What I like most is that the change looks natural: my skin just looks healthier and more polished.”</blockquote><figcaption><img src="serum-media/rv-maya.jpg" alt="" width="34" height="34">Maya T., 56</figcaption></div><div class="hq-dots"><i class="on"></i><i></i><i></i></div></figure>
       <p class="hero-stars" aria-label="Five stars">★★★★★</p>
-      <p class="hero-trust"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 8.2l1.1 2.7 2.7 1.1-2.7 1.1L12 15.8l-1.1-2.7-2.7-1.1 2.7-1.1z" fill="currentColor" stroke="none"/></svg><span>Makers of the Glow Scan · <b>24,000+ skin scans</b></span></p>
+      <p class="hero-trust"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 8.2l1.1 2.7 2.7 1.1-2.7 1.1L12 15.8l-1.1-2.7-2.7-1.1 2.7-1.1z" fill="currentColor" stroke="none"/></svg><span>Makers of the Glow Scan · <b>24,000+ skin measurements</b></span></p>
     </div>
 
     <div class="box" id="buy" data-box="top"></div>
@@ -466,7 +474,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
 <section class="proofstrip" data-sec="proof">
   <div class="wrap">
     <div class="ps-grid reveal">
-      <div class="ps"><b>0.2% confirmed in writing</b><span>Our lab verified the exact GHK-Cu weight.</span></div>
+      <div class="ps"><b>0.2% confirmed in writing</b><span>Our manufacturer confirmed the exact GHK-Cu weight.</span></div>
       <div class="ps"><b>ISO 22716 facility</b><span>Made in Australia under audited cosmetic standards.</span></div>
       <div class="ps"><b>8,000+ Glow Scans</b><span>From the makers of the free AI skin scan.</span></div>
       <div class="ps"><b>Ships from Virginia</b><span>Free tracked US shipping. 30-day returns.</span></div>
@@ -496,7 +504,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <p class="eyebrow">Know what's in your serum</p>
       <div class="big">0.2%</div>
       <h2>Copper Tripeptide-1, by weight.</h2>
-      <p style="margin-top:12px">In the finished formula, confirmed in writing by our lab. That pale blue is the copper peptide itself. No dyes.</p>
+      <p style="margin-top:12px">In the finished formula, confirmed in writing by our manufacturer. That pale blue is the copper peptide itself. No dyes.</p>
       <dl class="spec">
         <div><dt>Lead ingredient</dt><dd>Copper Tripeptide-1</dd></div>
         <div><dt>Concentration</dt><dd>0.2% by weight</dd></div>
@@ -582,7 +590,7 @@ html.cart-open,html.cart-open body{overflow:hidden}
       <details><summary>Does it contain fragrance?</summary><p>Yes. It has a light honeysuckle scent. It contains no retinol and no dyes.</p></details>
       <details><summary>Is it OK for sensitive skin?</summary><p>Copper peptides and fragrance can bother very reactive skin. Patch test on your inner arm first, start once a day, then build to twice.</p></details>
       <details><summary>Can I use it with vitamin C, retinol or acids?</summary><p>Use strong acids and retinol at a different time of day. If in doubt, keep it simple: cleanser, serum, moisturizer, SPF.</p></details>
-      <details><summary>What does 0.2% mean?</summary><p>Copper Tripeptide-1 makes up 0.2% of the finished formula by weight. Our lab has confirmed this concentration in writing.</p></details>
+      <details><summary>What does 0.2% mean?</summary><p>Copper Tripeptide-1 makes up 0.2% of the finished formula by weight. Our manufacturer has confirmed this concentration in writing.</p></details>
       <details><summary>How long does one bottle last?</summary><p>About 2 to 3 months at 2 to 3 drops morning and night. How much you dispense makes the difference.</p></details>
       <details><summary>Shipping and returns</summary><p>Free tracked shipping to all 50 US states. Orders ship within 1 to 2 business days; most arrive 2 to 5 business days later. 30-day returns, opened or not; email <a href="mailto:hello@theglowwell.com">hello@theglowwell.com</a> first, return shipping is paid by you. Damaged on arrival? Send a photo within 7 days and we'll replace it.</p></details>
       <details id="ingredients"><summary>What's in it? (full ingredient list)</summary><p>Aqua, Niacinamide, Glycerin, Panthenol, Copper Tripeptide-1, Phenoxyethanol, Ethylhexylglycerin, Sodium Hyaluronate, Hydroxyethylcellulose, Allantoin, Tocopherol, Parfum, Ubiquinone (CoEnzyme Q10), Benzyl Benzoate.</p></details>
@@ -631,23 +639,20 @@ html.cart-open,html.cart-open body{overflow:hidden}
     <div class="cart-head"><h3 id="cartTitle">Your cart</h3><button class="cart-x" type="button" aria-label="Close cart" data-cart-close>&times;</button></div>
     <div class="cart-item">
       <img src="serum-media/cart-bottle.jpg" alt="The Glow Well Copper Peptide Serum bottle" width="72" height="90">
-      <div><b>Copper Peptide Serum</b><small>30 ml · 0.2% GHK-Cu</small><p class="cart-stars" aria-label="Five-star reviews">★★★★★</p></div>
+      <div><b>Copper Peptide Serum</b><small>30 ml · 0.2% GHK-Cu</small><p class="cart-stars" aria-label="Rated 5.0 out of 5">★★★★★ <span style="color:var(--charcoal);font-size:13px;letter-spacing:0;font-weight:600">5.0</span></p>
+        <div class="cart-qty" role="group" aria-label="Quantity"><button type="button" data-step="-1" aria-label="One fewer bottle">−</button><span data-qty-n aria-live="polite">1</span><button type="button" data-step="1" aria-label="One more bottle">+</button></div></div>
     </div>
-    <p class="qty-label">Quantity</p>
-    <div class="qty" role="group" aria-label="Quantity">
-      <button type="button" data-qty="1" aria-pressed="true">1 bottle</button>
-      <button type="button" data-qty="2" aria-pressed="false">2 bottles</button>
-    </div>
-    <div class="price-row"><b data-total>$55</b><s data-was hidden></s><span data-for>for 1 bottle</span></div>
+    <div class="cart-sub"><span>Subtotal</span><span><s data-was hidden></s><b data-total>$55</b></span></div>
     <p class="cart-tag" data-sale-tag hidden></p>
     <ul class="cart-list">
       <li><i aria-hidden="true">✓</i><span><b>2 free gifts:</b> your personal Full Skin Report + the 96-page Playbook, sent by email after you order</span></li>
       <li><i aria-hidden="true">✓</i><span>Free US shipping · ships from Virginia in 1–2 business days</span></li>
       <li><i aria-hidden="true">✓</i><span>30-day returns, even if opened</span></li>
+      <li><i aria-hidden="true">✓</i><span>One-time purchase · no subscription</span></li>
     </ul>
-    <p class="cart-tax">Sales tax, if any, is added at checkout.</p>
-    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-cart-go>Checkout · $55</a>
-    <p class="cart-secure">🔒 Secure checkout by Shopify · Apple Pay, PayPal, cards</p>
+    <p class="cart-tax">Applicable tax calculated at checkout.</p>
+    <a class="buy" href="https://shop.theglowwell.com/cart/47395476275289:1" data-cart-go>Continue to checkout</a>
+    <p class="cart-secure">🔒 Secure Shopify checkout · Shop Pay, Apple Pay, PayPal, cards</p>
     <button class="cart-keep" type="button" data-cart-close>Keep browsing</button>
   </div>
 </div>
@@ -857,9 +862,8 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
     <p class="launch" data-launch hidden></p>
     <p class="gift"><span class="orn">✦</span><b>Includes 2 free gifts (~$50 value):</b> your personal Full Skin Report + the 96-page Playbook. Sent by email after you order.</p>
     <p class="stock" data-stock hidden></p>
-    <p class="cheer">${NOTE.text}</p>
     <a class="buy" href="${PRODUCT.shop}/cart/${PRODUCT.variant}:1" data-checkout="${id}" data-btn-label>Buy now · $55</a>
-    <p class="reassure">Free US shipping · 30-day returns, even if opened · 2 free gifts</p>`;
+    <p class="reassure">One-time purchase · Free US shipping · 30-day returns, even if opened</p>`;
   document.querySelectorAll('[data-box]').forEach(b=>b.innerHTML=tpl(b.dataset.box,b.dataset.box!=='top'));
 
   const all=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
@@ -881,7 +885,9 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
     all('[data-stock]',e=>{const show=Number.isInteger(S.left);e.hidden=!show;e.textContent=!show?'':(P?('Sorry, this batch sold out. Pre-order now at '+PREORDER.pct+'% off, ships in '+PREORDER.ships+'.'):(S.left+(S.left===1?' bottle left':' bottles left')))});
     all('[data-checkout]',a=>{a.href=url();a.classList.toggle('soldout',out)});
     all('[data-btn-label]',e=>e.textContent=(P?'Pre-order now · ':'Add to cart · ')+t);
-    all('[data-cart-go]',a=>{a.href=url();a.textContent='Checkout · '+t});
+    all('[data-cart-go]',a=>{a.href=url();a.textContent='Continue to checkout'});
+    all('[data-qty-n]',e=>e.textContent=S.qty);
+    all('[data-step]',b=>{const n=S.qty+(+b.dataset.step);b.disabled=n<1||n>2||(!P&&S.left!==null&&S.left>0&&n>S.left)});
     all('[data-bar-price]',e=>e.textContent=t);
     all('[data-bar-qty]',e=>e.textContent=P?('Pre-order · ships in '+PREORDER.ships):(S.qty+(S.qty>1?' bottles':' bottle')+(first?(' · '+FIRST.pct+'% off applied'):' · Free US shipping')));
   }
@@ -996,6 +1002,7 @@ const FLASH = { on: true, code: 'HOLIDAY39', unit: 39, afterMs: 25000, afterScro
   document.addEventListener('click',e=>{
     if(!cartEl||cartEl.hidden)return;
     if(e.target.closest('[data-cart-close]')||e.target===cartEl){e.preventDefault();closeCart();return}
+    const st=e.target.closest('[data-step]');if(st){if(!st.disabled){S.qty=Math.min(2,Math.max(1,S.qty+(+st.dataset.step)));render();try{gtag('event','qty_select',{quantity:S.qty,where:'cart'})}catch(_){}}return}
     const g=e.target.closest('[data-cart-go]');if(!g)return;
     e.preventDefault();
     const v=total(),a=attr();
