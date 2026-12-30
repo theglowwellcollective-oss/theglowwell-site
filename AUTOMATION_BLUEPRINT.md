@@ -151,11 +151,11 @@ Cormorant Garamond (headings) + DM Sans (body)
 
 // Nav CTA button
 href: "https://theglowwell.lemonsqueezy.com/checkout/buy/5256ccc0-c8bd-47fb-a68e-318468de17ab"
-text: "Get the Playbook — $24.99"
+text: "Get the Playbook — $29.99"
 
 // CTA block text
 "The Glow Well Anti-Aging Playbook"
-"$24.99, instant download"
+"$29.99, instant download"
 
 // Footer
 "© 2025 The Glow Well · SpaceLuxx LLC"
@@ -220,7 +220,7 @@ SEO AND AI SEARCH STRUCTURE:
 - H2 sections: written as questions or 'how I...' statements
 - Include one checklist or routine section
 - Include one FAQ section with 3 questions at the end
-- End with a soft CTA to The Glow Well Anti-Aging Playbook ($24.99 at theglowwell.com)
+- End with a soft CTA to The Glow Well Anti-Aging Playbook ($29.99 at theglowwell.com)
 - Total length: 700-900 words
 - Keyword appears naturally 4-6 times, never forced
 
@@ -537,7 +537,7 @@ Remember: answer directly in the first paragraph, write like a real person not a
 | Google Sheet | GlowWell Content Machine |
 | Lemon Squeezy URL | https://theglowwell.lemonsqueezy.com/checkout/buy/5256ccc0-c8bd-47fb-a68e-318468de17ab |
 | Product name | The Glow Well Anti-Aging Playbook |
-| Product price | $24.99 |
+| Product price | $29.99 |
 | Primary color | #F7F3EE (cream) |
 | Accent color | #C4845A (terracotta) |
 | Heading font | Cormorant Garamond |
