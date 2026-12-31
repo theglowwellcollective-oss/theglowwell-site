@@ -241,7 +241,7 @@ Remember: answer directly in the first paragraph, write like a real person not a
 ### 2.5 Execution Process
 1. Open Docker Desktop on Mac Mini → confirm n8n container is running
 2. Open `localhost:5678` in browser
-3. Log in: `admin` / `glowwell2025`
+3. Log in with the n8n login (not stored here, this repo is public)
 4. Open the blog generation workflow
 5. Click **Execute Workflow** once
 6. Wait ~60 seconds for all nodes to complete (green checkmarks)
@@ -249,7 +249,7 @@ Remember: answer directly in the first paragraph, write like a real person not a
 8. After all runs: go to GitHub → blog-drafts folder → copy all new filenames
 9. Add filenames to Blog Schedule tab in Google Sheets
 
-> [VARIABLE] n8n login credentials — change for new brand
+> [VARIABLE] n8n login (not stored here, this repo is public)
 
 ---
 
@@ -545,8 +545,8 @@ Remember: answer directly in the first paragraph, write like a real person not a
 | Clarity ID | vzqj6mrwig |
 | Cloudinary cloud | dluf96hhs |
 | Instagram | @withglowwell |
-| Email | theglowwellcollective@gmail.com |
-| n8n login | admin / glowwell2025 |
+| Email | hello@theglowwell.com |
+| n8n login | not stored here, this repo is public |
 
 ### The Dreamy Nights (template)
 | Variable | Value |
